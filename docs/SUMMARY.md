@@ -100,7 +100,7 @@
 ## 朋友圈
 
 * [分类概览](features/moments/README.md)
-* [朋友圈导出](features/moments/moments-export.md)
+* [导出自己的朋友圈](features/moments/moments-export.md)
 * [拦截朋友圈删除](features/moments/anti-moments-delete.md)
 * [朋友圈伪集赞](features/moments/fake-moments-likes.md)
 * [朋友圈底部详细信息](features/moments/display-details.md)

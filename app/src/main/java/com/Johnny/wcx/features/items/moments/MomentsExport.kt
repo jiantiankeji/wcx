@@ -35,15 +35,15 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * 朋友圈导出：把自己的朋友圈导出为 Markdown 或 JSON。
+ * 导出自己的朋友圈：把自己的朋友圈导出为 Markdown 或 JSON。
  *
  * 数据来源复用批量删除功能的枚举能力（SnsInfo 表 + TreeMap 解密后的 ContentDesc），
  * 导出文件写到模块目录的 moments_export/ 下，图片以链接形式保留。
  */
 @Feature(
-    name = "朋友圈导出",
+    name = "导出自己的朋友圈",
     categories = ["朋友圈"],
-    description = "把自己的朋友圈导出为 Markdown 或 JSON 文件"
+    description = "把自己的朋友圈导出为 Markdown 或 JSON 文件（与「导出指定好友朋友圈」互补）"
 )
 object MomentsExport : ClickableFeature() {
 
@@ -60,7 +60,7 @@ object MomentsExport : ClickableFeature() {
             var jsonFormat by remember { mutableStateOf(false) }
 
             AlertDialogContent(
-                title = { Text("朋友圈导出") },
+                title = { Text("导出自己的朋友圈") },
                 text = {
                     DefaultColumn(scrollable = true) {
                         RANGES.forEachIndexed { i, label ->
@@ -144,7 +144,7 @@ object MomentsExport : ClickableFeature() {
 
     private fun buildMarkdown(items: List<BatchDeleteMoments.MomentItem>): String {
         val sb = StringBuilder()
-        sb.append("# 朋友圈导出\n\n")
+        sb.append("# 我的朋友圈导出\n\n")
         sb.append("导出时间：")
             .append(SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date()))
             .append("\n\n共 ").append(items.size).append(" 条\n")

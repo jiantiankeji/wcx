@@ -150,7 +150,7 @@ private class MomentsFileWriter(
         if (format == ExportFormat.CSV) writer.write("\uFEFF")
         when (format) {
             ExportFormat.TXT -> {
-                writer.write("朋友圈导出: $displayName ($wxId)")
+                writer.write("好友朋友圈导出: $displayName ($wxId)")
                 writer.write("\n")
                 writer.write("导出时间: ${formatDateTime(exportTime)}")
                 writer.write("\n\n")
@@ -301,9 +301,9 @@ private class MomentsFileWriter(
 }
 
 @Feature(
-    name = "导出朋友圈",
+    name = "导出指定好友朋友圈",
     categories = ["朋友圈"],
-    description = "导出指定好友的朋友圈到 Download/WCX，支持 TXT / CSV / JSON，可选一并导出图片与视频\n" +
+    description = "导出指定好友的朋友圈到 Download/WCX，支持 TXT / CSV / JSON，可选一并导出图片与视频（与「导出自己的朋友圈」互补）\n" +
         "CSV 按「文案 / 图片 1-9 / 视频 / 实况视频」分列，可直接用 Excel 打开\n" +
         "边导边写：每导出一条就落盘一条，中途取消也会保留已导出内容\n" +
         "内容来源为微信本地缓存，未缓存到本机的朋友圈无法导出"
